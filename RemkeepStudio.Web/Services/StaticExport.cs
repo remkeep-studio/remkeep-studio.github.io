@@ -89,6 +89,9 @@ public sealed partial class StaticExport(Uri server, string output)
         // Crawlers read robots.txt only at the root of a domain, so it counts once the site has its own
         Save("/robots.txt", $"User-agent: *\nAllow: /\n\nSitemap: {Site.Url}/sitemap.xml\n");
 
+        // Google Search Console checks that this file stays on the site; no page links to it
+        await Save("/google8499df5db142f0da.html", await http.GetByteArrayAsync("/google8499df5db142f0da.html"));
+
         Console.WriteLine($"{_pages.Count} pages and {_files.Count - _pages.Count} files for {Site.Url}/ in {output}");
         return _errors;
 
