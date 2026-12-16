@@ -1,0 +1,43 @@
+# Writes the site as static files and publishes them to GitHub Pages.
+# Needs Settings > Pages > Source set to "GitHub Actions".
+name: Website
+
+on:
+  push:
+    branches: [main]
+  # Once a day, so a new app release shows its version and checksums without a change here
+  schedule:
+    - cron: "30 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      # base_url is this repository's Pages address, or its custom domain
+      - id: pages
+        uses: actions/configure-pages@v5
+      - run: dotnet run --project RemkeepStudio.Web -- --export "$GITHUB_WORKSPACE/_site" --url "${{ steps.pages.outputs.base_url }}"
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deploy
+        uses: actions/deploy-pages@v4

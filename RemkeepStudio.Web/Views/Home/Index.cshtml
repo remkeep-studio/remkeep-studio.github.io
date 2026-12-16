@@ -1,0 +1,203 @@
+@{
+    ViewData["Title"] = null;
+    var version = Site.Release?.Version;
+    var about = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object>
+    {
+        ["@context"] = "https://schema.org",
+        ["@type"] = "SoftwareApplication",
+        ["name"] = "Remkeep Studio",
+        ["description"] = "A free GUI for Redis and Valkey on Windows and Linux.",
+        ["url"] = Site.Url + "/",
+        ["image"] = Site.Url + "/img/og.png",
+        ["applicationCategory"] = "DeveloperApplication",
+        ["operatingSystem"] = "Windows 10, Windows 11, Linux",
+        ["downloadUrl"] = Site.Url + "/download/",
+        ["offers"] = new Dictionary<string, object> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" },
+    });
+}
+<script type="application/ld+json">@Html.Raw(about)</script>
+
+@{
+    // Pictures: wwwroot/img/features/{Id}.png, a small window's document area at twice its size.
+    (string Id, string Title, string Text, string[] Points, string Docs, string DocsName, string Alt, int Width, int Height)[] features =
+    [
+        ("keys", "Find the key, fix the value",
+            "Large keyspaces become a tree grouped by your separator, loaded page by page. Every data type opens in an editor made for it.",
+            ["Strings, lists, sets, sorted sets, hashes and streams",
+             "Values decoded from JSON, MessagePack, Protobuf, PHP, Pickle and compressed data",
+             "TTL, rename, copy, and delete by folder or pattern",
+             "Copy a key as redis-cli commands"],
+            "/docs/keys/", "keys and values", "Server Explorer with the key tree next to an open hash", 2092, 1206),
+        ("console", "A real console, on the same connection",
+            "Type commands the way you would in redis-cli. They run through the app's own connection, so SSH tunnels and TLS just work.",
+            ["Commands and key names suggested as you type",
+             "Each command's syntax shown while you write it",
+             "Its own database per console, shown in the prompt",
+             "Write commands refused on read-only connections"],
+            "/docs/console/", "the console", "The console with commands and their replies", 1624, 870),
+        ("memory", "Know what fills your memory",
+            "Scan a database and measure every key, then see which prefixes and which keys cost the most.",
+            ["Memory per prefix, with IDs grouped together",
+             "The biggest keys, with element counts and TTL",
+             "Totals and averages per data type",
+             "A sample is enough for a huge database"],
+            "/docs/memory-analyzer/", "Memory Analyzer", "Memory Analyzer results by prefix", 1744, 998),
+        ("streams", "Streams and consumer groups",
+            "Open a stream like any other key, page back through its entries, and see where every consumer group is.",
+            ["Newest entries first, older ones on demand",
+             "Add and delete entries, trim by length or ID",
+             "Create, move and delete consumer groups",
+             "Acknowledge or claim what a consumer left pending"],
+            "/docs/streams/", "streams", "A stream with its newest entries first", 2144, 1232),
+        ("pubsub", "Watch messages arrive",
+            "Subscribe to channels and patterns and see every message with its channel and size. Publish from the same window.",
+            ["Channels and patterns, side by side",
+             "JSON messages shown indented",
+             "Pause, filter and clear the live list",
+             "Every active channel on the server"],
+            "/docs/pubsub/", "Pub/Sub", "The Pub/Sub window receiving messages", 2144, 1232),
+        ("monitor", "See how the server is doing",
+            "Commands, hit ratio, clients, memory and network on one live dashboard, with the tools to look into each of them.",
+            ["The busiest commands, with their time per call",
+             "Latency percentiles for every command",
+             "Connected clients, and a way to disconnect them",
+             "The slow log, with client names",
+             "Server configuration you can edit"],
+            "/docs/monitoring/", "monitoring", "The live monitor with its charts", 2404, 1386),
+    ];
+
+    // Slides at the top: wwwroot/img/slides/{Id}.png, the whole window in the dark theme at twice its size.
+    (string Id, string Name, string Alt)[] slides =
+    [
+        ("keys", "Keys and values", "The Remkeep Studio main window with a hash key open"),
+        ("streams", "Streams", "A stream's entries with the selected entry shown as JSON"),
+        ("pubsub", "Pub/Sub", "Live Pub/Sub messages from a channel and a pattern"),
+        ("memory", "Memory Analyzer", "The Memory Analyzer showing how much memory each key prefix uses"),
+        ("monitor", "Monitor", "Live charts of commands per second, hit ratio, memory and network"),
+    ];
+}
+
+<section class="hero">
+    <div class="hero-waves" aria-hidden="true">
+        <svg viewBox="0 0 1440 560" preserveAspectRatio="none">
+            <defs>
+                <linearGradient id="w1" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0" stop-color="#014a34" stop-opacity="0" />
+                    <stop offset=".35" stop-color="#018059" stop-opacity=".55" />
+                    <stop offset=".7" stop-color="#12b27c" stop-opacity=".35" />
+                    <stop offset="1" stop-color="#8ff0c6" stop-opacity="0" />
+                </linearGradient>
+                <linearGradient id="w2" x1="0" x2="1" y1="0" y2="0">
+                    <stop offset="0" stop-color="#12b27c" stop-opacity="0" />
+                    <stop offset=".5" stop-color="#2fcb92" stop-opacity=".28" />
+                    <stop offset="1" stop-color="#018059" stop-opacity="0" />
+                </linearGradient>
+            </defs>
+            <path d="M0,330 C240,250 420,420 720,330 C1000,246 1180,300 1440,220 L1440,300 C1180,380 1000,320 720,410 C420,500 240,330 0,410 Z" fill="url(#w1)" />
+            <path d="M0,420 C300,340 520,500 820,410 C1080,330 1240,390 1440,330 L1440,360 C1240,420 1080,360 820,440 C520,530 300,370 0,450 Z" fill="url(#w2)" />
+            <path d="M0,250 C260,200 460,330 760,260 C1040,196 1220,240 1440,170 L1440,182 C1220,252 1040,210 760,274 C460,344 260,214 0,264 Z" fill="url(#w2)" opacity=".7" />
+        </svg>
+    </div>
+    <div class="wrap">
+        <div class="hero-text">
+            <h1>The management studio for <span>Redis</span><sup>®</sup> and <span>Valkey</span></h1>
+            <div>
+                <p class="lead">Browse and edit keys, run commands, watch Streams and Pub/Sub live, and find what eats your memory.</p>
+                <div class="hero-cta">
+                    <a class="btn btn-primary" href="/download/">Download@(version is null ? "" : " v" + version)</a>
+                    <a class="btn btn-ghost" href="/docs/">Read the docs</a>
+                </div>
+                <p class="hero-note">Free for Windows and Linux. No account needed.</p>
+            </div>
+        </div>
+    </div>
+    <div class="slides" id="slides" role="group" aria-roledescription="carousel" aria-label="Pictures of the app">
+        <div class="slides-stage">
+            <div class="slides-track">
+                @for (var i = 0; i < slides.Length; i++)
+                {
+                    var slide = slides[i];
+                    var offset = i <= slides.Length / 2 ? i : i - slides.Length;
+                    <a class="slide zoom" href="/img/slides/@(slide.Id).png" style="--o: @offset" data-name="@slide.Name"><img src="/img/slides/@(slide.Id).png" width="2320" height="1418" alt="@slide.Alt" draggable="false" /></a>
+                }
+            </div>
+            <div class="terminal" role="img" aria-label="Example Redis commands">
+                <div class="terminal-bar">
+                    <span class="title"><img src="/img/Remkeep.svg" alt="" /> Console — Dev</span>
+                    <span class="win-buttons" aria-hidden="true">
+                        <span><svg viewBox="0 0 10 10"><path d="M0 5h10" /></svg></span>
+                        <span><svg viewBox="0 0 10 10"><rect x=".5" y=".5" width="9" height="9" /></svg></span>
+                        <span class="close"><svg viewBox="0 0 10 10"><path d="M0 0l10 10M10 0L0 10" /></svg></span>
+                    </span>
+                </div>
+                <div class="terminal-body" id="terminal-body"></div>
+            </div>
+        </div>
+        <div class="slides-nav"></div>
+    </div>
+</section>
+
+<section class="works-with">
+    <div class="wrap">
+        <span>Works with</span>
+        <b>Redis 4 and later</b>
+        <b>Valkey 7.2 and later</b>
+        <b>Azure Cache for Redis</b>
+        <b>Amazon ElastiCache</b>
+        <b>any Redis-compatible server</b>
+    </div>
+</section>
+
+<section class="section" id="features">
+    <div class="wrap">
+        <div class="section-head">
+            <h2>Everything you do with your server, in one window</h2>
+            <p class="lead">From a quick look at one key to watching a busy stream, without switching tools.</p>
+        </div>
+
+        <div class="rows">
+            @foreach (var f in features)
+            {
+                <div class="row" id="@f.Id">
+                    <div class="row-text">
+                        <h3>@f.Title</h3>
+                        <p>@f.Text</p>
+                        <ul class="checks">
+                            @foreach (var point in f.Points)
+                            {
+                                <li>@point</li>
+                            }
+                        </ul>
+                        <a class="more-link" href="@f.Docs">More about @f.DocsName &rarr;</a>
+                    </div>
+                    <a class="shot zoom" href="/img/features/@(f.Id).png" title="Show larger"><img src="/img/features/@(f.Id).png" width=".Width" height=".Height" alt=".Alt" loading="lazy" /></a>
+                </div>
+            }
+        </div>
+
+        <div class="more">
+            <div><h3>Import and export keys</h3><p>CSV that round-trips every type, with Skip, Replace or Merge for keys that already exist.</p></div>
+            <div><h3>Copy databases</h3><p>Copy or move keys between databases and servers, including password-protected targets.</p></div>
+            <div><h3>Backup and restore</h3><p>Take a snapshot before a risky change and know whether it actually saved.</p></div>
+            <div><h3>Connection categories</h3><p>Color and shape per category, shown on every tab, so production never looks like dev.</p></div>
+            <div><h3>Cluster and Sentinel</h3><p>Connect to any node and the others are found. Browsing, search and analysis cover every primary.</p></div>
+            <div><h3>Azure and AWS sign-in</h3><p>Microsoft Entra ID for Azure caches and AWS IAM for ElastiCache and MemoryDB, with no password to save.</p></div>
+        </div>
+    </div>
+</section>
+
+<section class="band">
+    <div class="wrap">
+        <h2>Safe to open on production</h2>
+        <div class="facts">
+            <div><h3>Read-only connections</h3><p>Every change is refused before it leaves your machine, in the console too.</p></div>
+            <div><h3>SSH and TLS</h3><p>Jump hosts, client certificates, and keys that stay in your SSH agent.</p></div>
+            <div><h3>Everything logged</h3><p>Each command with its result and duration. Values are never logged.</p></div>
+            <div><h3>No data collected</h3><p>Connections and settings stay on your machine, with passwords encrypted.</p></div>
+        </div>
+        <div class="band-end">
+            <p>Free for Windows and Linux</p>
+            <a class="btn" href="/download/">Download</a>
+        </div>
+    </div>
+</section>

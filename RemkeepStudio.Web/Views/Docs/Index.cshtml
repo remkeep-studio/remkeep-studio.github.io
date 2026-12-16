@@ -1,0 +1,64 @@
+@model DocPage
+@{
+    ViewData["Title"] = Model.Slug == DocsCatalog.Home ? "Documentation" : $"{Model.Title} · Docs";
+    ViewData["Description"] = Model.Summary;
+    ViewData["Nav"] = "docs";
+    var prev = DocsCatalog.Previous(Model);
+    var next = DocsCatalog.Next(Model);
+    var html = DocsRenderer.Html(Model);
+    var sections = DocsRenderer.Sections(html);
+}
+
+<div class="wrap">
+    <div class="docs">
+        <aside class="docs-side" aria-label="Documentation">
+            <button type="button" class="docs-search" id="docs-search" data-href="/docs/search.json" aria-haspopup="dialog">Search the docs <kbd>Ctrl K</kbd></button>
+            <details class="docs-menu" id="docs-menu" open>
+                <summary>All pages</summary>
+                <nav>
+                    @foreach (var group in DocsCatalog.Pages.GroupBy(p => p.Group))
+                    {
+                        <div class="docs-group">@group.Key</div>
+                        @foreach (var item in group)
+                        {
+                            <a class="docs-link @(item.Slug == Model.Slug ? "active" : null)" href="@item.Url"
+                               aria-current="@(item.Slug == Model.Slug ? "page" : null)">
+                                <img src="/img/@item.Icon" alt="" />@item.Title
+                            </a>
+                        }
+                    }
+                </nav>
+            </details>
+        </aside>
+
+        <article class="doc">
+            <div class="doc-crumb"><a href="/docs/">Docs</a> / @Model.Group</div>
+            <h1><img src="/img/@Model.Icon" alt="" />@Model.Title</h1>
+            <p class="lead">@Model.Summary</p>
+
+            @Html.Raw(html)
+
+            <nav class="doc-pager" aria-label="Previous and next page">
+                @if (prev is not null)
+                {
+                    <a href="@prev.Url"><small>&larr; Previous</small><span>@prev.Title</span></a>
+                }
+                @if (next is not null)
+                {
+                    <a class="next" href="@next.Url"><small>Next &rarr;</small><span>@next.Title</span></a>
+                }
+            </nav>
+        </article>
+
+        @if (sections.Count > 1)
+        {
+            <nav class="docs-toc" aria-labelledby="toc-title">
+                <p id="toc-title">On this page</p>
+                @foreach (var s in sections)
+                {
+                    <a href="#@s.Id">@s.Title</a>
+                }
+            </nav>
+        }
+    </div>
+</div>

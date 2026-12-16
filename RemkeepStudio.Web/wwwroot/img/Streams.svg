@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Streams (original drawing, 16 px grid): three waves flowing one way. -->
+<svg version="1.1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16">
+<g fill="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+	<path stroke="#1177D7" d="M1.5,4.5c2.2,-2.4 4.3,-2.4 6.5,0s4.3,2.4 6.5,0"/>
+	<path stroke="#727272" d="M1.5,8.5c2.2,-2.4 4.3,-2.4 6.5,0s4.3,2.4 6.5,0"/>
+	<path stroke="#1177D7" d="M1.5,12.5c2.2,-2.4 4.3,-2.4 6.5,0s4.3,2.4 6.5,0"/>
+</g>
+</svg>

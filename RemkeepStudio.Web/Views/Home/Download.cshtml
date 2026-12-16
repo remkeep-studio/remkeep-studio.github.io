@@ -1,0 +1,109 @@
+@{
+    ViewData["Title"] = "Download";
+    ViewData["Nav"] = "download";
+    ViewData["Description"] = "Download Remkeep Studio, the free Redis and Valkey GUI: the Windows installer and the Linux AppImage, with SHA-256 and system requirements.";
+    var release = Site.Release;
+    (string Id, string System, string Needs, string Button, string Other, string HashCommand, ReleaseFile File)[] downloads =
+    [
+        ("windows", "Windows", "Windows 10 or 11, 64-bit", "Download installer", "linux", "Get-FileHash " + GitHubRelease.WindowsFile, release?.Windows ?? new ReleaseFile(GitHubRelease.WindowsFile, 0, null)),
+        ("linux", "Linux", "AppImage, 64-bit (x64)", "Download AppImage", "windows", "sha256sum " + GitHubRelease.LinuxFile, release?.Linux ?? new ReleaseFile(GitHubRelease.LinuxFile, 0, null)),
+    ];
+}
+
+<section class="page-head">
+    <div class="wrap">
+        <h1>Get Remkeep Studio</h1>
+        <p class="lead">Free for Windows and Linux. Your connections and settings stay on your machine.</p>
+    </div>
+</section>
+
+<section class="dl">
+    <div class="wrap">
+        @* Shows the visitor's own system, before the panels are drawn. Without scripts both are shown. *@
+        <script>
+            document.documentElement.setAttribute('data-os', location.hash === '#linux' || (location.hash !== '#windows' && /Linux/.test(navigator.userAgent) && !/Android/.test(navigator.userAgent)) ? 'linux' : 'windows');
+        </script>
+
+        @foreach (var item in downloads)
+        {
+            var other = downloads.First(d => d.Id == item.Other);
+
+            <div class="dl-os" id="@item.Id">
+                <div class="dl-panel">
+                    <div class="dl-get">
+                        <h2 tabindex="-1">Remkeep Studio for @item.System</h2>
+                        <p>@item.Needs</p>
+                        <a class="btn btn-primary" href="@item.File.Url">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16" /></svg>
+                            @item.Button
+                        </a>
+                        @if (release is not null)
+                        {
+                            <p class="dl-meta">Version @release.Version, @item.File.SizeText, released @release.Published.ToString("MMMM d, yyyy", System.Globalization.CultureInfo.InvariantCulture)</p>
+                        }
+                    </div>
+
+                    <div class="dl-install">
+                        <h3>How to install</h3>
+                        @if (item.Id == "windows")
+                        {
+                            <ol class="steps">
+                                <li>Run <code>@GitHubRelease.WindowsFile</code>, accept the license and click <b>Install</b>. It needs no administrator rights.
+                                    <p class="step-note">If Windows shows “Windows protected your PC”, click <b>More info</b>, then <b>Run anyway</b>. It can appear for new apps that few people have downloaded yet.</p>
+                                </li>
+                                <li>Start <b>Remkeep Studio</b> from the Start menu.</li>
+                                <li>Choose <span class="kbd">File</span> → <span class="kbd">New Connection</span>, enter your server, and connect. <a href="/docs/">Getting started &rarr;</a></li>
+                            </ol>
+                        }
+                        else
+                        {
+                            <ol class="steps">
+                                <li>
+                                    Make the AppImage executable and start it:
+                                    <div class="code-block">
+                                        <button class="copy-btn" type="button">Copy</button>
+                                        <pre><code>chmod +x @GitHubRelease.LinuxFile
+./@GitHubRelease.LinuxFile</code></pre>
+                                    </div>
+                                </li>
+                                <li>If it does not start, install the ICU library. On Ubuntu: <code>sudo apt install libicu-dev</code></li>
+                                <li>Choose <span class="kbd">File</span> → <span class="kbd">New Connection</span>, enter your server, and connect. <a href="/docs/">Getting started &rarr;</a></li>
+                            </ol>
+                        }
+                    </div>
+                </div>
+
+                <details class="dl-check">
+                    <summary>Check your download</summary>
+                    @if (item.File.Sha256 is null)
+                    {
+                        <p>The SHA-256 of every file is on the <a href="@Site.Repository/releases/latest" target="_blank" rel="noopener">release page</a>.</p>
+                    }
+                    else
+                    {
+                        <p>SHA-256 of <code>@item.File.Name</code>:</p>
+                        <div class="hash"><code>@item.File.Sha256</code><button class="copy-btn" type="button" data-copy="@item.File.Sha256">Copy</button></div>
+                        <p>Compare it with the result of <code>@item.HashCommand</code>@(item.Id == "windows" ? " in PowerShell" : "").</p>
+                    }
+                    <p>After that, the app finds new releases itself and checks each download before it installs.</p>
+                </details>
+
+                <div class="dl-other">
+                    <p><b>Using @other.System?</b> @other.Needs@(release is null ? "" : ", " + other.File.SizeText)</p>
+                    <button class="btn btn-ghost" type="button" data-show-os="@other.Id">Show @other.System</button>
+                </div>
+            </div>
+        }
+
+        <div class="dl-needs">
+            <h2>System requirements</h2>
+            <table class="kv">
+                <tr><th>Windows</th><td>Windows 10 or 11, 64-bit, with the <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank" rel="noopener">.NET 10 Desktop Runtime</a> (the installer adds it if it is missing)</td></tr>
+                <tr><th>Linux</th><td>64-bit (x64) with a graphical desktop (X11, or Wayland with XWayland) and the ICU library</td></tr>
+                <tr><th>Screen</th><td>1280 × 720 or larger</td></tr>
+                <tr><th>Server</th><td>Redis 4 or later, Valkey 7.2 or later, or any Redis-compatible server</td></tr>
+            </table>
+            <p><a href="@Site.Repository/releases" target="_blank" rel="noopener">Release notes and older versions on GitHub</a></p>
+        </div>
+    </div>
+</section>
