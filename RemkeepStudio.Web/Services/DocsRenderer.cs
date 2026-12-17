@@ -49,9 +49,12 @@ public static partial class DocsRenderer
 
         html = Image().Replace(html, m =>
         {
-            var (width, height) = PngSize(Path.Combine(Site.Content, "wwwroot", "img", "docs", m.Groups["file"].Value));
-            var src = "/img/docs/" + m.Groups["file"].Value;
-            var img = $"<img src=\"{src}\" alt=\"{m.Groups["alt"].Value}\" width=\"{width}\" height=\"{height}\" loading=\"lazy\" />";
+            // "images/keys.png" in a page stands for keys-light.png and keys-dark.png; the page shows the one for its theme
+            var file = Path.GetFileNameWithoutExtension(m.Groups["file"].Value);
+            var (width, height) = PngSize(Path.Combine(Site.Content, "wwwroot", "img", "docs", file + "-light.png"));
+            var src = $"/img/docs/{file}-light.png";
+            var img = string.Concat(new[] { "light", "dark" }.Select(theme =>
+                $"<img class=\"in-{theme}\" src=\"/img/docs/{file}-{theme}.png\" alt=\"{m.Groups["alt"].Value}\" width=\"{width}\" height=\"{height}\" loading=\"lazy\" />"));
 
             // Pictures of the whole window are shown smaller than they are, so they open at full size
             return width < 800

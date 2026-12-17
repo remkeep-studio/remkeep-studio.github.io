@@ -18,7 +18,9 @@
 <script type="application/ld+json">@Html.Raw(about)</script>
 
 @{
-    // Pictures: wwwroot/img/features/{Id}.png, a small window's document area at twice its size.
+    string[] themes = ["light", "dark"];
+
+    // Pictures: wwwroot/img/features/{Id}-light.png and {Id}-dark.png, a small window's document area at twice its size.
     (string Id, string Title, string Text, string[] Points, string Docs, string DocsName, string Alt, int Width, int Height)[] features =
     [
         ("keys", "Find the key, fix the value",
@@ -66,7 +68,7 @@
             "/docs/monitoring/", "monitoring", "The live monitor with its charts", 2404, 1386),
     ];
 
-    // Slides at the top: wwwroot/img/slides/{Id}.png, the whole window in the dark theme at twice its size.
+    // Slides at the top: wwwroot/img/slides/{Id}-light.png and {Id}-dark.png, the whole window at twice its size.
     (string Id, string Name, string Alt)[] slides =
     [
         ("keys", "Keys and values", "The Remkeep Studio main window with a hash key open"),
@@ -118,7 +120,12 @@
                 {
                     var slide = slides[i];
                     var offset = i <= slides.Length / 2 ? i : i - slides.Length;
-                    <a class="slide zoom" href="/img/slides/@(slide.Id).png" style="--o: @offset" data-name="@slide.Name"><img src="/img/slides/@(slide.Id).png" width="2320" height="1418" alt="@slide.Alt" draggable="false" /></a>
+                    <a class="slide zoom" href="/img/slides/@(slide.Id)-light.png" style="--o: @offset" data-name="@slide.Name">
+                        @foreach (var theme in themes)
+                        {
+                            <img class="in-@theme" src="/img/slides/@(slide.Id)-@(theme).png" width="2320" height="1418" alt="@slide.Alt" loading="lazy" draggable="false" />
+                        }
+                    </a>
                 }
             </div>
             <div class="terminal" role="img" aria-label="Example Redis commands">
@@ -170,7 +177,12 @@
                         </ul>
                         <a class="more-link" href="@f.Docs">More about @f.DocsName &rarr;</a>
                     </div>
-                    <a class="shot zoom" href="/img/features/@(f.Id).png" title="Show larger"><img src="/img/features/@(f.Id).png" width=".Width" height=".Height" alt=".Alt" loading="lazy" /></a>
+                    <a class="shot zoom" href="/img/features/@(f.Id)-light.png" title="Show larger">
+                        @foreach (var theme in themes)
+                        {
+                            <img class="in-@theme" src="/img/features/@(f.Id)-@(theme).png" width="@f.Width" height="@f.Height" alt="@f.Alt" loading="lazy" />
+                        }
+                    </a>
                 </div>
             }
         </div>
@@ -197,7 +209,7 @@
         </div>
         <div class="band-end">
             <p>Free for Windows and Linux</p>
-            <a class="btn" href="/download/">Download</a>
+            <a class="btn btn-primary" href="/download/">Download</a>
         </div>
     </div>
 </section>

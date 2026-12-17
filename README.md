@@ -26,7 +26,7 @@ opens the site on http://localhost:5080. Restart it after changing a view; style
 
 ## Updating the docs
 
-The user guide is kept here: pages in `RemkeepStudio.Web/Docs`, pictures in `RemkeepStudio.Web/wwwroot/img/docs`. A new page also needs an entry in `Services/DocsCatalog.cs`.
+The user guide is kept here: pages in `RemkeepStudio.Web/Docs`, pictures in `RemkeepStudio.Web/wwwroot/img/docs`. A page refers to `images/name.png`; the files are `name-light.png` and `name-dark.png`, one for each theme. A new page also needs an entry in `Services/DocsCatalog.cs`.
 
 ## Publishing
 

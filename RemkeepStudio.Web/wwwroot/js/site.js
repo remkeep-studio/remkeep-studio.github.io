@@ -1,8 +1,9 @@
-// Remkeep Studio site script: hero slides and console, copy buttons, larger screenshots, docs menu, section list and search, download page.
+// Remkeep Studio site script: light and dark theme, hero slides and console, copy buttons, larger screenshots, docs menu, section list and search, download page.
 (function () {
     'use strict';
 
     document.addEventListener('DOMContentLoaded', function () {
+        initTheme();
         initSlides();
         initTerminal();
         initCopy();
@@ -12,6 +13,29 @@
         initDocsSearch();
         initDownload();
     });
+
+    // ---- Light and dark: follows the system until the switch is used (_Layout.cshtml sets the first one) ----
+    function initTheme() {
+        var root = document.documentElement, button = document.getElementById('theme'), system = window.matchMedia('(prefers-color-scheme: dark)');
+
+        function saved() { try { return localStorage.getItem('theme'); } catch (e) { return null; } }
+        function apply(theme) {
+            root.setAttribute('data-theme', theme);
+            button.setAttribute('aria-pressed', theme === 'dark');
+            document.querySelector('meta[name="theme-color"]').content = theme === 'dark' ? '#0b0c0e' : '#ffffff';
+            // The slides are ready before they come into view; the other theme's are only loaded when it is chosen
+            document.querySelectorAll('.slide .in-' + theme).forEach(function (i) { i.loading = 'eager'; });
+        }
+
+        button.addEventListener('click', function () {
+            var theme = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            try { localStorage.setItem('theme', theme); } catch (e) { }
+            apply(theme);
+        });
+        system.addEventListener('change', function () { if (!saved()) apply(system.matches ? 'dark' : 'light'); });
+        window.addEventListener('storage', function (e) { if (e.key === 'theme' && e.newValue) apply(e.newValue); });
+        apply(root.getAttribute('data-theme'));
+    }
 
     // ---- Hero slides: move by dots, side pictures, arrow keys or a finger, and by themselves until someone does ----
     function initSlides() {
@@ -236,10 +260,13 @@
 
         links.forEach(function (link) {
             link.addEventListener('click', function (e) {
+                // The picture in the page's theme
+                var shown = Array.prototype.filter.call(link.querySelectorAll('img'), function (i) { return getComputedStyle(i).display !== 'none'; })[0];
+                link.href = shown.src;
                 if (e.ctrlKey || e.metaKey || e.shiftKey || window.matchMedia('(max-width: 900px)').matches) return;
                 e.preventDefault();
                 img.src = link.href;
-                img.alt = link.querySelector('img').alt;
+                img.alt = shown.alt;
                 dialog.setAttribute('aria-label', img.alt);
                 dialog.showModal();
             });
