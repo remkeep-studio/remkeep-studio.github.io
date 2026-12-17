@@ -1,9 +1,3 @@
-[Docs](README.md) / App
-
-# Settings & Themes
-
-Options, fonts, categories, light and dark themes.
-
 Open <kbd>Tools</kbd> → <kbd>Options...</kbd>. Settings are grouped by area, and the search box finds any option by name.
 
 ![Tools, Options: the General page](images/settings.png)
@@ -66,7 +60,3 @@ Under <kbd>Environment</kbd> → <kbd>Product Update</kbd>, choose whether Remke
 ## Defaults for new connections
 
 The <kbd>Server Explorer</kbd> and <kbd>Connection</kbd> sections hold the defaults used for new connections: timeouts, the default key filter, namespace separators, how databases are named and how many are discovered, and how key names are shown inside folders.
-
----
-
-[← Previous: Monitoring & Admin](monitoring.md) · [Next: Security & Updates →](security.md)

@@ -1,9 +1,3 @@
-[Docs](README.md) / Working with data
-
-# Pub/Sub
-
-Listen to channels and patterns live and publish messages.
-
 Open the window with **Pub/Sub** on a connection, the **Pub/Sub** button on the Server toolbar, or the <kbd>Tools</kbd> menu. Each connection has one Pub/Sub tab.
 
 ![The Pub/Sub tab with a pattern and a channel subscription, live messages and server channels](images/pubsub.png)
@@ -38,7 +32,3 @@ Enter a channel and a message in **Publish** and click the button or press <kbd>
 
 > [!NOTE]
 > Publishing is turned off on [read-only](security.md#read-only-connections) connections, because services listening on a channel may act on what they receive. Subscribing still works.
-
----
-
-[← Previous: Streams](streams.md) · [Next: Console →](console.md)

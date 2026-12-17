@@ -1,9 +1,3 @@
-[Docs](README.md) / Working with data
-
-# Import & Export
-
-Move keys in and out as CSV, copy databases, and back up or restore.
-
 ![The Export Keys wizard listing the keys a pattern matches](images/import-export.png)
 
 ## Exporting keys
@@ -44,7 +38,3 @@ Strings, lists, sets, sorted sets, hashes and streams can all be imported. As wi
 ## Moving your settings
 
 <kbd>Tools</kbd> → <kbd>Import and Export Settings...</kbd> saves your options, fonts and categories to a `.kssettings` file and loads them on another machine. Connections are moved separately, from the <kbd>File</kbd> menu: see [Connections](connections.md#importing-and-exporting-connections).
-
----
-
-[← Previous: Console](console.md) · [Next: Memory Analyzer →](memory-analyzer.md)

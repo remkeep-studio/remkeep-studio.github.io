@@ -1,9 +1,3 @@
-[Docs](README.md) / App
-
-# Security & Updates
-
-Read-only connections, how passwords are kept, and updates.
-
 ![A console on a read-only connection refusing HSET and DEL](images/security.png)
 
 ## Read-only connections
@@ -48,7 +42,3 @@ Remkeep Studio collects no usage data. It talks to the Redis servers you add and
 ## Support
 
 Found a bug or missing something? [Open an issue on GitHub](https://github.com/remkeep-studio/remkeep-app/issues). Include the version from <kbd>Help</kbd> → <kbd>About</kbd> and, if you can, the lines from the Output window.
-
----
-
-[← Previous: Settings & Themes](settings.md)

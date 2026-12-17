@@ -1,9 +1,3 @@
-[Docs](README.md) / Server
-
-# Memory Analyzer
-
-Find what uses your memory: prefixes, the biggest keys and totals per type.
-
 Open it with **Memory Analyzer** on a connection (Server toolbar or <kbd>Tools</kbd> menu), or **Analyze Memory** on a database to open it with that database already analyzed.
 
 ![Memory Analyzer results by prefix](images/memory-analyzer.png)
@@ -27,7 +21,3 @@ Each key is measured with `MEMORY USAGE`, along with its type, TTL and element c
 
 > [!TIP]
 > A large **Without TTL** count under a prefix like `session:` or `cache:` is often the first sign of a leak.
-
----
-
-[← Previous: Import & Export](import-export.md) · [Next: Monitoring & Admin →](monitoring.md)

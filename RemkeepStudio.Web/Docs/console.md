@@ -1,9 +1,3 @@
-[Docs](README.md) / Working with data
-
-# Console
-
-Run any Redis command with redis-cli style input and output.
-
 Open a console with **Console** on a connection, the Server toolbar, or <kbd>Ctrl</kbd>+<kbd>T</kbd>. Commands run on Remkeep Studio's own connection, so SSH tunnels and TLS work, and no password ever appears on a command line.
 
 ![A console session on a connection, in the bottom panel](images/console.png)
@@ -70,7 +64,3 @@ prod:6379> DEL user:1
 ## Logging
 
 Each command writes one line to the Output window, including refused, failed and interrupted ones. Only the command and key are logged, never values.
-
----
-
-[← Previous: Pub/Sub](pubsub.md) · [Next: Import & Export →](import-export.md)

@@ -1,9 +1,3 @@
-[Docs](README.md) / Working with data
-
-# Streams
-
-Read, add and trim stream entries and manage consumer groups.
-
 Open a stream key like any other key. The window lists entries newest first, each with its ID and its fields as JSON.
 
 ![A stream key: entries newest first, the selected entry shown as JSON](images/streams.png)
@@ -55,7 +49,3 @@ Pick a group to list the entries delivered to its consumers but not acknowledged
 
 > [!NOTE]
 > On a [read-only](security.md#read-only-connections) connection the stream and its groups can be inspected, but every action that changes them is disabled.
-
----
-
-[← Previous: Keys & Values](keys.md) · [Next: Pub/Sub →](pubsub.md)

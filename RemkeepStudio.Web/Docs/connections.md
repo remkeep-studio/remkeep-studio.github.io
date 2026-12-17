@@ -1,9 +1,3 @@
-[Docs](README.md) / Start here
-
-# Connections
-
-Add servers, organize them in categories, and connect over TLS or SSH.
-
 Remkeep Studio keeps any number of connections and can have many open at once. Each one remembers its own security, timeouts and key settings.
 
 ![The Modify Connection dialog, General tab](images/connections.png)
@@ -109,7 +103,3 @@ Categories such as *Production*, *Staging* and *Dev* are set up in <kbd>Tools</k
 ## Importing and exporting connections
 
 Use <kbd>File</kbd> → <kbd>Export Connections</kbd> to save your connections to a file, and <kbd>Import Connections</kbd> → <kbd>Remkeep Studio (.json)</kbd> to load them on another machine.
-
----
-
-[← Previous: Getting Started](getting-started.md) · [Next: Keys & Values →](keys.md)

@@ -7,7 +7,7 @@ namespace RemkeepStudio.Web.Services;
 
 /// <summary>
 /// Renders a page of the app's user guide (Docs/{slug}.md) in the site's own design.
-/// The guide is written for GitHub; what GitHub needs and the site shows itself is left out here.
+/// The file holds only the text: the title, the summary and the links between pages come from DocsCatalog.
 /// </summary>
 public static partial class DocsRenderer
 {
@@ -18,16 +18,6 @@ public static partial class DocsRenderer
         .Build();
 
     private const string Svg = """<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">""";
-
-    [GeneratedRegex(@"^\[Docs\]\(README\.md\) / [^\n]+\n+")]
-    private static partial Regex Breadcrumb();
-
-    // The title, and the summary under it, which the site takes from DocsCatalog
-    [GeneratedRegex(@"^# [^\n]+\n+[^\n]+\n+")]
-    private static partial Regex Title();
-
-    [GeneratedRegex(@"\n---\n+\[[^\n]+\]\([^\n]+\)\s*$")]
-    private static partial Regex Pager();
 
     [GeneratedRegex(@"\]\((?<page>[a-z\-]+)\.md(?<anchor>#[^)]*)?\)")]
     private static partial Regex PageLink();
@@ -48,9 +38,6 @@ public static partial class DocsRenderer
     {
         var text = File.ReadAllText(Path.Combine(Site.Content, "Docs", page.Slug + ".md")).Replace("\r\n", "\n");
 
-        text = Breadcrumb().Replace(text, "");
-        text = Title().Replace(text, "");
-        text = Pager().Replace(text, "\n");
         text = PageLink().Replace(text, m =>
         {
             var target = DocsCatalog.Find(m.Groups["page"].Value)
@@ -116,7 +103,6 @@ public static partial class DocsRenderer
         html = Regex.Replace(html, "</(p|li|td|th|tr|pre|div|h3)>", " ");
         return Regex.Replace(WebUtility.HtmlDecode(Regex.Replace(html, "<[^>]+>", "")), @"\s+", " ").Trim();
     }
-
 
     private static string Callout(string kind, string html)
     {

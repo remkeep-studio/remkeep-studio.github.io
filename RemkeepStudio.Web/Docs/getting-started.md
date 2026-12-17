@@ -1,9 +1,3 @@
-[Docs](README.md) / Start here
-
-# Getting Started
-
-Install Remkeep Studio, connect to a server and find your way around.
-
 ## What you need
 
 | Item | Requirement |
@@ -81,7 +75,3 @@ The bar at the bottom links to this guide, the release notes, and Check for Upda
 - [Console](console.md): run any command.
 - [Streams](streams.md): entries and consumer groups.
 - [Memory Analyzer](memory-analyzer.md): find what uses memory.
-
----
-
-[Next: Connections →](connections.md)

@@ -1,9 +1,3 @@
-[Docs](README.md) / Server
-
-# Monitoring & Admin
-
-Live charts, server info and config, connected clients and the slow log.
-
 ![The live monitor: tiles for commands, hit ratio, clients, memory and network, server facts, the memory chart and the top commands](images/monitoring.png)
 
 ## Live monitor
@@ -53,7 +47,3 @@ Everything Remkeep Studio sends to a server is logged in the Output window: the 
 
 > [!NOTE]
 > On [read-only](security.md#read-only-connections) connections, configuration changes, client kills and slow-log resets are blocked.
-
----
-
-[← Previous: Memory Analyzer](memory-analyzer.md) · [Next: Settings & Themes →](settings.md)

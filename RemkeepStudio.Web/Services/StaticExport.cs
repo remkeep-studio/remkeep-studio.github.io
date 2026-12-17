@@ -86,7 +86,6 @@ public sealed partial class StaticExport(Uri server, string output)
 
             """);
 
-        // Crawlers read robots.txt only at the root of a domain, so it counts once the site has its own
         Save("/robots.txt", $"User-agent: *\nAllow: /\n\nSitemap: {Site.Url}/sitemap.xml\n");
 
         // Google Search Console checks that this file stays on the site; no page links to it

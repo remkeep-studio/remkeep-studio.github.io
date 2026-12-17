@@ -1,9 +1,3 @@
-[Docs](README.md) / Working with data
-
-# Keys & Values
-
-Browse the keyspace tree, edit every data type, set TTLs and view values in different formats.
-
 ![A sorted set open in its key document, with the selected member below](images/keys.png)
 
 ## The keyspace tree
@@ -89,7 +83,3 @@ Set or remove a key's expiry with **Set TTL** in the key's tab. Enter a number o
 HSET user:1001 name "Ann Smith" plan pro
 PEXPIRE user:1001 86400000
 ```
-
----
-
-[← Previous: Connections](connections.md) · [Next: Streams →](streams.md)
