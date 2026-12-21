@@ -1,7 +1,8 @@
 @model DocPage
 @{
-    ViewData["Title"] = Model.Slug == DocsCatalog.Home ? "Documentation" : $"{Model.Title} · Docs";
-    ViewData["Description"] = Model.Summary;
+    ViewData["Title"] = Model.SearchTitle;
+    ViewData["Description"] = Model.Description;
+    ViewData["StructuredData"] = StructuredData.Breadcrumbs(Model);
     ViewData["Nav"] = "docs";
     var prev = DocsCatalog.Previous(Model);
     var next = DocsCatalog.Next(Model);

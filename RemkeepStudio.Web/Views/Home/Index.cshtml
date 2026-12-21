@@ -1,21 +1,8 @@
 @{
     ViewData["Title"] = null;
     var version = Site.Release?.Version;
-    var about = System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object>
-    {
-        ["@context"] = "https://schema.org",
-        ["@type"] = "SoftwareApplication",
-        ["name"] = "Remkeep Studio",
-        ["description"] = "A free GUI for Redis and Valkey on Windows and Linux.",
-        ["url"] = Site.Url + "/",
-        ["image"] = Site.Url + "/img/og.png",
-        ["applicationCategory"] = "DeveloperApplication",
-        ["operatingSystem"] = "Windows 10, Windows 11, Linux",
-        ["downloadUrl"] = Site.Url + "/download/",
-        ["offers"] = new Dictionary<string, object> { ["@type"] = "Offer", ["price"] = "0", ["priceCurrency"] = "USD" },
-    });
+    ViewData["StructuredData"] = StructuredData.App();
 }
-<script type="application/ld+json">@Html.Raw(about)</script>
 
 @{
     string[] themes = ["light", "dark"];

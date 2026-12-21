@@ -27,6 +27,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the sitemap's dates come from the history
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x

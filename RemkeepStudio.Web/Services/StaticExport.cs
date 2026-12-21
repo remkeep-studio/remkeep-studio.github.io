@@ -1,3 +1,5 @@
+using System.Diagnostics;
+using System.Globalization;
 using System.Net;
 using System.Text;
 using System.Text.RegularExpressions;
@@ -81,7 +83,7 @@ public sealed partial class StaticExport(Uri server, string output)
         Save("/sitemap.xml", $"""
             <?xml version="1.0" encoding="UTF-8"?>
             <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-            {string.Join("\n", _pages.Keys.Order(StringComparer.Ordinal).Select(p => $"  <url><loc>{Site.Url}{p}</loc></url>"))}
+            {string.Join("\n", _pages.Keys.Order(StringComparer.Ordinal).Select(p => $"  <url><loc>{Site.Url}{p}</loc>{LastChange(p)}</url>"))}
             </urlset>
 
             """);
@@ -111,6 +113,34 @@ public sealed partial class StaticExport(Uri server, string output)
                 }
             }
         }
+    }
+
+    /// <summary>When a page's text last changed: its file's latest commit, or a newer app release on the pages that show one. Left out when unknown.</summary>
+    private static string LastChange(string path)
+    {
+        var file = path switch
+        {
+            "/" => "Views/Home/Index.cshtml",
+            "/download/" => "Views/Home/Download.cshtml",
+            _ => "Docs/" + (path == "/docs/" ? DocsCatalog.Home : path.Split('/')[2]) + ".md",
+        };
+
+        using var git = Process.Start(new ProcessStartInfo("git", ["log", "-1", "--format=%cI", "--", file])
+            { WorkingDirectory = Site.Content, RedirectStandardOutput = true, UseShellExecute = false });
+        var date = git!.StandardOutput.ReadToEnd().Trim();
+        git.WaitForExit();
+
+        if (git.ExitCode != 0 || !DateTimeOffset.TryParse(date, CultureInfo.InvariantCulture, out var changed))
+        {
+            return "";
+        }
+
+        if (!path.StartsWith("/docs/") && Site.Release?.Published is { } published && published > changed.UtcDateTime)
+        {
+            changed = published;
+        }
+
+        return $"<lastmod>{changed.UtcDateTime:yyyy-MM-dd}</lastmod>";
     }
 
     private string Rebase(string html) => LocalLink().Replace(html, m => $"{m.Groups["name"].Value}{_base}{m.Groups["url"].Value}");
