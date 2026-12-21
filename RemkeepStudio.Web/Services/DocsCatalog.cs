@@ -71,10 +71,17 @@ public static class DocsCatalog
             Description = "Find out what uses the memory in Redis: totals per key prefix, the 200 biggest keys, and keys without a TTL. It scans without blocking the server."
         },
         new("monitoring", "Server", "Monitoring & Admin", "Monitor.svg",
-            "Live charts, server info and config, connected clients and the slow log.", "monitor info config clients slow log slowlog statistics")
+            "Live charts, server info and config, connected clients and the slow log.", "monitor info config clients slow log slowlog")
         {
             SearchTitle = "Redis monitoring, clients and slow log",
-            Description = "Watch live charts of Redis commands, hit ratio, memory and network. View server info, configuration, command statistics, connected clients and the slow log."
+            Description = "Watch live charts of Redis commands, hit ratio, memory and network. View server info and configuration, connected clients and the slow log."
+        },
+        new("statistics", "Server", "Statistics", "Statistics.svg",
+            "What the server has counted: commands, hit ratio, traffic, and the time and latency of every command.",
+            "stats commandstats latency percentile p50 p99 calls hit ratio misses expired evicted keys rejected failed errors resetstat fork network")
+        {
+            SearchTitle = "Redis command statistics and latency",
+            Description = "See Redis statistics in one window: hit ratio, expired and evicted keys, traffic, and calls, total time and p99 latency for every command."
         },
 
         new("settings", "App", "Settings & Themes", "Options.svg",

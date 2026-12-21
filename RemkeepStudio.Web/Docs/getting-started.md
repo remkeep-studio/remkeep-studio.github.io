@@ -51,7 +51,7 @@ The Start Window opens with the app. Bring it back with <kbd>View</kbd> → <kbd
 - **Recent connections**: your saved connections, pinned ones first, then the ones you used last. Each shows its category, address, whether it is connected or read-only, and when you last used it. Click a connection to connect. Right-click it to edit, duplicate, delete, or pin it. Type in the search box to filter by name or host. **Pinned** shows only the pinned connections.
 - **Connection**: new connection, modify the selected connection, and import or export connections.
 - **Database**: tasks for the database selected in Server Explorer (or the database of the selected folder or key): new key, Set TTL, import and export keys, copy the database, and delete keys. The heading names the database; with none selected, the tasks are unavailable.
-- **Server**: tools for the connection selected in Server Explorer: Monitor, Statistics, Info, Configuration, Clients, Slow Log, Memory Analyzer and Console. Opening one connects. When the connection is connected, the heading shows its Redis version, memory, clients and uptime.
+- **Server**: tools for the connection selected in Server Explorer: Monitor, [Statistics](statistics.md), Info, Configuration, Clients, Slow Log, Memory Analyzer and Console. Opening one connects. When the connection is connected, the heading shows its Redis version, memory, clients and uptime.
 
 The bar at the bottom links to this guide, the release notes, and Check for Updates. Clear **Show this page at startup** there to start with an empty document area instead (also in [Settings](settings.md#general)).
 
