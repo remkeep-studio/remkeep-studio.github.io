@@ -7,11 +7,11 @@ Remkeep Studio keeps any number of connections and can have many open at once. E
 | Field | Meaning |
 |---|---|
 | Name | How the connection is shown in Server Explorer and on tabs. |
+| Server, Sentinel | The buttons beside **Connection Properties**. **Server** connects to one Redis server or cluster; **Sentinel** asks Redis Sentinel for the current primary (see [Redis Sentinel](#redis-sentinel)). |
 | Host, Port | The server address. Port `6379` unless your server uses another. |
 | User | The ACL user name (Redis 6 and later). Leave it empty for the default user. |
 | Password | For servers with `requirepass` or ACL users. Turn off the **Save Password** button next to it to keep it for the current session only; it is then never written to disk. |
 | Database | The database to open first. |
-| Service Name | For Redis Sentinel: the name of the monitored master. |
 | Category | Groups connections and gives them a color and shape (see [Categories](#categories)). |
 
 ## TLS and SSH
@@ -71,6 +71,18 @@ A cluster tells clients its nodes' addresses as the nodes see them. When those a
 ```
 
 Through an **SSH tunnel** no map is needed: each node is reached through the SSH host by its own forwarded port. A map still applies first if the SSH host can't reach the announced addresses either.
+
+## Redis Sentinel
+
+![The General tab with Sentinel chosen](images/connections-sentinel.png)
+
+Choose **Sentinel** beside **Connection Properties**. The **Host** field becomes **Sentinels**: list one or more of them, separated by commas, for example `sentinel1:26379, sentinel2:26379, sentinel3:26379`. One without a port uses **Port**, which switches to `26379`, Sentinel's usual port. Next to **Database**, enter the **Service Name** the Sentinels watch (often `mymaster`). Remkeep Studio asks any Sentinel that answers for the current primary, so listing several keeps the connection working while one of them is down.
+
+**Test Connection** asks each Sentinel separately. When it works, it shows the primary, the replicas and how many Sentinels answered. When it fails, it says why for each Sentinel: it can't be reached, it isn't a Sentinel (often the Redis server's own address and port), or it doesn't know that service name.
+
+Server Explorer marks the connection **Sentinel**; the badge's tooltip shows the service, the current primary, its replicas and the Sentinels you listed. All commands go to the primary.
+
+After a failover, Remkeep Studio follows the new primary without reconnecting. The Output window shows a `FAILOVER` line with the new and old primary, and the console prompt shows the primary's address. It can take several seconds after Sentinel switches before the app moves over.
 
 ## Cloud sign-in
 
