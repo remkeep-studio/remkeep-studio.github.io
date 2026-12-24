@@ -4,7 +4,7 @@
 
 When you expand a database, its keys load page by page and are grouped into folders by the connection's namespace separator: `user:1001:profile` sits in *user* → *1001*. Folders are real targets: delete, set a TTL, copy or export a folder and exactly the keys inside it are affected (folder *user* never touches `username`).
 
-The page size is set in <kbd>Options</kbd> → <kbd>General</kbd> → <kbd>Load keys page size</kbd>.
+How many keys each SCAN asks for is set in <kbd>Options</kbd> → <kbd>Keys</kbd> → <kbd>General</kbd> → <kbd>Keys per SCAN call</kbd>.
 
 ## Filtering
 

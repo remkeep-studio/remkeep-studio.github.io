@@ -33,7 +33,7 @@ Remkeep Studio is released on [GitHub](https://github.com/remkeep-studio/remkeep
 
 On Linux the update replaces your `RemkeepStudio.AppImage` file with the new version, so keep the AppImage where you can write to it.
 
-Turn the check at startup on or off under <kbd>Options</kbd> → <kbd>Environment</kbd> → <kbd>Product Update</kbd>, and check by hand with <kbd>Help</kbd> → <kbd>Check for Updates...</kbd>.
+Turn the check at startup on or off under <kbd>Options</kbd> → <kbd>Environment</kbd> → <kbd>Product Updates</kbd>, and check by hand with <kbd>Help</kbd> → <kbd>Check for Updates...</kbd>.
 
 ## Privacy
 

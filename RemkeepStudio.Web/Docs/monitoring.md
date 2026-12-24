@@ -11,7 +11,7 @@
 - **CPU** over the last minute, user and system, as a percentage of one core.
 - **Keys per database** over the last minute.
 
-The charts refresh every second by default; change it in <kbd>Options</kbd> → <kbd>General</kbd> → <kbd>Monitor refresh interval</kbd>. If the server stops answering for a moment, the monitor leaves a gap and carries on.
+The charts refresh every second by default; change it in <kbd>Options</kbd> → <kbd>Tools</kbd> → <kbd>Monitor</kbd> → <kbd>Refresh interval</kbd>. If the server stops answering for a moment, the monitor leaves a gap and carries on.
 
 ## Server info and configuration
 

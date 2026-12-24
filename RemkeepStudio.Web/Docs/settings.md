@@ -1,17 +1,18 @@
-Open <kbd>Tools</kbd> → <kbd>Options...</kbd>. Settings are grouped by area, and the search box finds any option by name.
+Open <kbd>Tools</kbd> → <kbd>Options...</kbd>. The pages are in a tree on the left, and the search box above it finds a page by its name or by a setting on it (try *timeout* or *separator*). Settings that need it have a short description under them, and **Reset to Defaults** at the bottom of a page puts that page's settings back to their first-run values.
 
-![Tools, Options: the General page](images/settings.png)
+![Tools, Options: the Environment, General page](images/settings.png)
 
-## General
-
-| Option | Meaning |
+| Page | Settings |
 |---|---|
-| Theme | Light, Dark, or follow the system setting. |
-| Start window | What to show when the app starts. The Start Window's **Show this page at startup** check box sets the same option. |
-| Load keys page size | How many keys Server Explorer loads at a time. |
-| Delete keys page size | How many keys are deleted per batch when deleting by pattern. |
-| Output max lines | How many lines the Output window keeps. |
-| Monitor refresh interval | Seconds between monitor updates. |
+| Environment → General | **Color theme**: Light, Dark, or follow the system. **At startup**: show the Start Window or an empty environment. The Start Window's **Show this page at startup** check box sets the same option. |
+| Environment → Categories | Connection categories (see [Categories](#categories)). |
+| Environment → Fonts | Fonts for Server Explorer and the Text Editor (see [Fonts](#fonts)). |
+| Environment → Output | **Max lines** the Output window keeps; the oldest go first. |
+| Environment → Product Updates | Whether to check for a new version when the app starts (see [Product updates](#product-updates)). |
+| Server Explorer → General | **Database name prefix**: databases are shown as the prefix and their number, such as `db0`. |
+| Keys → General | **Keys per SCAN call**: how many keys (or set, hash and sorted set items) each SCAN asks the server for. **Keys per batch when deleting**: how many DEL commands Delete Keys sends at once. **Close the dialog when it finishes**: Delete Keys, Set TTL and Copy Database close as soon as they're done. |
+| Connection → Defaults | What new connections start with (see [Defaults for new connections](#defaults-for-new-connections)). |
+| Tools → Monitor | **Refresh interval** of the Monitor tab, in seconds. It applies to Monitor tabs opened afterwards. |
 
 ## Themes
 
@@ -47,7 +48,7 @@ Remkeep Studio remembers each panel's side and size.
 
 ## Fonts
 
-Choose the font and size for Server Explorer and for the value editors under <kbd>Environment</kbd> → <kbd>Fonts</kbd>. Changes apply straight away.
+Under <kbd>Environment</kbd> → <kbd>Fonts</kbd>, choose the font and size for Server Explorer and for the Text Editor (value editors, the console and the Output window). Changes apply straight away. **Use Default** resets the one shown; **Reset to Defaults** resets both.
 
 ## Categories
 
@@ -55,8 +56,8 @@ Under <kbd>Environment</kbd> → <kbd>Categories</kbd>, add categories and give 
 
 ## Product updates
 
-Under <kbd>Environment</kbd> → <kbd>Product Update</kbd>, choose whether Remkeep Studio checks for a new version when it starts. See [Security & Updates](security.md#updates).
+Under <kbd>Environment</kbd> → <kbd>Product Updates</kbd>, choose whether Remkeep Studio checks for a new version when it starts. See [Security & Updates](security.md#updates).
 
 ## Defaults for new connections
 
-The <kbd>Server Explorer</kbd> and <kbd>Connection</kbd> sections hold the defaults used for new connections: timeouts, the default key filter, namespace separators, how databases are named and how many are discovered, and how key names are shown inside folders.
+<kbd>Connection</kbd> → <kbd>Defaults</kbd> holds what new connections start with: the connection and execution timeouts, how many databases Server Explorer lists when a connection shows all of them, the default key filter, the namespace separators, and whether keys in folders show their short or full name. Each connection can change these on its **Advanced** tab.
