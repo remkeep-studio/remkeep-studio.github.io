@@ -1,4 +1,4 @@
-Open it with **Memory Analyzer** on a connection (Server toolbar or <kbd>Tools</kbd> menu), or **Analyze Memory** on a database to open it with that database already analyzed.
+Open it with **Memory Analyzer** (Server toolbar or <kbd>Tools</kbd> menu) or, on a database, **Analyze Memory**. With a database selected in Server Explorer, it opens with that database already analyzed.
 
 ![Memory Analyzer results by prefix](images/memory-analyzer.png)
 
