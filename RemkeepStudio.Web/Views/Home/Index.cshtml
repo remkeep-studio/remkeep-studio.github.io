@@ -1,6 +1,5 @@
 @{
     ViewData["Title"] = null;
-    var version = Site.Release?.Version;
     ViewData["StructuredData"] = StructuredData.App();
 }
 
@@ -93,7 +92,7 @@
             <div>
                 <p class="lead">Browse and edit keys, run commands, watch Streams and Pub/Sub live, and find what eats your memory.</p>
                 <div class="hero-cta">
-                    <a class="btn btn-primary" href="/download/">Download@(version is null ? "" : " v" + version)</a>
+                    <a class="btn btn-primary" href="/download/">Download</a>
                     <a class="btn btn-ghost" href="/docs/">Read the docs</a>
                 </div>
                 <p class="hero-note">Free for Windows and Linux. No account needed.</p>
