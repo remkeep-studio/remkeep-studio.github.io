@@ -8,7 +8,7 @@ Choose **Export Keys...** on a database, folder or key (also on the Database too
 - **Output**: one CSV file for all keys, or a separate file per key, optionally with a timestamp in the file name.
 - **Errors**: abort at the first error, ask you each time, or ignore errors and carry on.
 
-Files are standard CSV (RFC 4180) that open in Excel. Each file records the key type, so it imports back exactly. In separate-file mode, key names are turned into file names that are valid on both Windows and Linux.
+Files are standard CSV (RFC 4180) that open in Excel. Each file records the key type, so it imports back exactly. In separate-file mode, key names are turned into file names that are valid on both Windows and Linux. A key holding binary data (compressed or serialized values that are not UTF-8 text) cannot be kept unchanged in a CSV file, so it is not exported and counts as an error.
 
 ## Importing keys
 
@@ -22,7 +22,7 @@ Then choose what happens to keys that already exist:
 | Replace | The existing key is deleted and written again from the file, in one transaction. |
 | Merge | Values from the file are added to the existing key: list items appended, set and hash members added or updated. |
 
-Strings, lists, sets, sorted sets, hashes and streams can all be imported. As with export, you choose whether errors abort, ask, or are ignored.
+Strings, lists, sets, sorted sets, hashes and streams can all be imported. Stream entry IDs must be in ascending order and greater than `0-0`, as Redis requires; a stream whose file breaks this fails before anything is written to it, so Replace never leaves it half written. As with export, you choose whether errors abort, ask, or are ignored.
 
 ## Copying databases
 

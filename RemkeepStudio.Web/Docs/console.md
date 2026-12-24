@@ -54,7 +54,7 @@ Commands and their syntax come from the server itself (`COMMAND DOCS`, read once
 
 ## On read-only connections
 
-The console asks the server which commands write (`COMMAND INFO`) and refuses them before they are sent, along with admin commands such as `FLUSHALL` or `CONFIG SET`:
+The console asks the server which commands write (`COMMAND INFO`) and refuses them before they are sent, along with admin commands such as `FLUSHALL` or `CONFIG SET`, and publishing (`PUBLISH`):
 
 ```
 prod:6379> DEL user:1
