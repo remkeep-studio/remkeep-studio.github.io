@@ -53,7 +53,7 @@ The Start Window opens with the app. Bring it back with <kbd>View</kbd> → <kbd
 - **Database**: tasks for the database selected in Server Explorer (or the database of the selected folder or key): new key, Set TTL, import and export keys, copy the database, and delete keys. The heading names the database; with none selected, the tasks are unavailable.
 - **Server**: tools for the connection selected in Server Explorer: Monitor, [Statistics](statistics.md), Info, Configuration, Clients, Slow Log, Memory Analyzer and Console. Opening one connects. When the connection is connected, the heading shows its Redis version, memory, clients and uptime.
 
-The bar at the bottom links to this guide, the release notes, and Check for Updates. Clear **Show this page at startup** there to start with an empty document area instead (also in [Settings](settings.md#general)).
+The bar at the bottom links to this guide, the release notes, and Check for Updates. Clear **Show this page at startup** there to start with an empty document area instead (also in [Settings](settings.md), Environment → General).
 
 > [!TIP]
 > Connecting to production? Tick **Read-only** on the connection's **Advanced** tab and nothing can be changed by accident. See [Security & Updates](security.md).
