@@ -1,19 +1,19 @@
 @{
-    ViewData["Title"] = "Download for Windows and Linux";
+    ViewData["Title"] = "Download Redis GUI for Windows and Linux";
     ViewData["Nav"] = "download";
-    ViewData["Description"] = "Download Remkeep Studio, the free Redis and Valkey GUI: the Windows installer and the Linux AppImage, with SHA-256 and system requirements.";
+    ViewData["Description"] = "Download Remkeep Studio, a free Redis and Valkey desktop client: an installer for Windows 10 and 11, and an AppImage for Ubuntu and other Linux systems.";
     var release = Site.Release;
     (string Id, string System, string Needs, string Button, string Other, string HashCommand, ReleaseFile File)[] downloads =
     [
         ("windows", "Windows", "Windows 10 or 11, 64-bit", "Download installer", "linux", "Get-FileHash " + GitHubRelease.WindowsFile, release?.Windows ?? new ReleaseFile(GitHubRelease.WindowsFile, 0, null)),
-        ("linux", "Linux", "AppImage, 64-bit (x64)", "Download AppImage", "windows", "sha256sum " + GitHubRelease.LinuxFile, release?.Linux ?? new ReleaseFile(GitHubRelease.LinuxFile, 0, null)),
+        ("linux", "Linux", "AppImage for Ubuntu and other 64-bit (x64) systems", "Download AppImage", "windows", "sha256sum " + GitHubRelease.LinuxFile, release?.Linux ?? new ReleaseFile(GitHubRelease.LinuxFile, 0, null)),
     ];
 }
 
 <section class="page-head">
     <div class="wrap">
         <h1>Get Remkeep Studio</h1>
-        <p class="lead">Free for Windows and Linux. Your connections and settings stay on your machine.</p>
+        <p class="lead">A free Redis and Valkey desktop client for Windows and Linux. Your connections and settings stay on your machine.</p>
     </div>
 </section>
 
@@ -99,7 +99,7 @@
             <h2>System requirements</h2>
             <table class="kv">
                 <tr><th>Windows</th><td>Windows 10 or 11, 64-bit, with the <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank" rel="noopener">.NET 10 Desktop Runtime</a> (the installer adds it if it is missing)</td></tr>
-                <tr><th>Linux</th><td>64-bit (x64) with a graphical desktop (X11, or Wayland with XWayland) and the ICU library</td></tr>
+                <tr><th>Linux</th><td>Ubuntu or another 64-bit (x64) system with a graphical desktop (X11, or Wayland with XWayland) and the ICU library</td></tr>
                 <tr><th>Screen</th><td>1280 × 720 or larger</td></tr>
                 <tr><th>Server</th><td>Redis 4 or later, Valkey 7.2 or later, or any Redis-compatible server</td></tr>
             </table>

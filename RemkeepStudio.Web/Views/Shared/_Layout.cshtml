@@ -2,7 +2,7 @@
     var title = ViewData["Title"] as string;
     var fullTitle = string.IsNullOrEmpty(title) ? "Remkeep Studio: free Redis and Valkey GUI for Windows and Linux" : $"{title} · Remkeep Studio";
     var description = ViewData["Description"] as string
-                      ?? "Remkeep Studio is a free Redis and Valkey GUI for Windows and Linux: browse and edit keys, a built-in console, Streams, Pub/Sub, a memory analyzer and live monitoring, with SSH, TLS and Cluster support.";
+                      ?? "Free Redis and Valkey GUI client for Windows and Linux. Browse and edit keys, run commands, watch Streams and Pub/Sub live, and find what uses your memory.";
     var nav = ViewData["Nav"] as string;
     var pageUrl = Site.Url + Context.Request.Path.Value.TrimEnd('/') + "/";
 }

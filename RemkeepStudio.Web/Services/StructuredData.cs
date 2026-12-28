@@ -12,7 +12,7 @@ public static class StructuredData
         {
             ["@type"] = "SoftwareApplication",
             ["name"] = "Remkeep Studio",
-            ["description"] = "A free GUI for Redis and Valkey on Windows and Linux.",
+            ["description"] = "A free GUI client for Redis and Valkey on Windows and Linux.",
             ["url"] = Site.Url + "/",
             ["image"] = Site.Url + "/img/og.png",
             ["screenshot"] = Site.Url + "/img/slides/keys-light.png",
