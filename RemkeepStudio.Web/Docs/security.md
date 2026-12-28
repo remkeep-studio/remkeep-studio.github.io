@@ -37,7 +37,7 @@ Turn the check at startup on or off under <kbd>Options</kbd> → <kbd>Environmen
 
 ## Privacy
 
-Remkeep Studio collects no usage data. It talks to the Redis servers you add and, if enabled, to GitHub to check for a new release. Your connections and settings never leave your machine unless you export them.
+Remkeep Studio collects no usage data. It talks to the Redis servers you add (through your SSH hosts, if you set them up), to Microsoft or AWS when a connection signs in with Microsoft Entra ID or AWS IAM, and, if enabled, to GitHub to check for a new release. Nothing is sent to us. Your connections and settings never leave your machine unless you export them.
 
 ## Support
 
