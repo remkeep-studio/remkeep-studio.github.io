@@ -356,6 +356,10 @@ html:not([data-os]) .dl-os + .dl-os { margin-top: 40px; }
 .dl-get p { margin: 0; color: var(--text-2); }
 .dl-get .btn { margin: 28px 0 18px; padding: .9rem 1.5rem; font-size: 1.05rem; }
 .dl-get .dl-meta { font-size: .9rem; }
+.dl-store { display: inline-block; margin: 28px 0 14px; border-radius: 6px; }
+.dl-store img { width: 205px; height: 56px; }
+.dl-get .dl-or { font-size: .95rem; }
+.dl-get .dl-or + .btn { margin-top: 14px; }
 .step-note { margin: 6px 0 0; color: var(--text-2); font-size: .92rem; }
 .dl .code-block { margin: 12px 0 0; }
 .dl .code-block pre { border: 0; background: var(--bg); }

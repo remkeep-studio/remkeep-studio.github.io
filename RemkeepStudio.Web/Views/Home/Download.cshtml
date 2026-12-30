@@ -1,7 +1,7 @@
 @{
     ViewData["Title"] = "Download Redis GUI for Windows and Linux";
     ViewData["Nav"] = "download";
-    ViewData["Description"] = "Download Remkeep Studio, a free Redis and Valkey desktop client: an installer for Windows 10 and 11, and an AppImage for Ubuntu and other Linux systems.";
+    ViewData["Description"] = "Download Remkeep Studio, a free Redis and Valkey desktop client, from the Microsoft Store, as a Windows installer, or as an AppImage for Ubuntu and other Linux.";
     var release = Site.Release;
     (string Id, string System, string Needs, string Button, string Other, string HashCommand, ReleaseFile File)[] downloads =
     [
@@ -33,6 +33,15 @@
                     <div class="dl-get">
                         <h2 tabindex="-1">Remkeep Studio for @item.System</h2>
                         <p>@item.Needs</p>
+                        @if (item.Id == "windows")
+                        {
+                            @* Microsoft's own badge: change only its size. The black one is for the light theme. *@
+                            <a class="dl-store" href="@Site.Store" target="_blank" rel="noopener">
+                                <img class="in-light" src="/img/ms-store-dark.svg" width="205" height="56" alt="Download from the Microsoft Store">
+                                <img class="in-dark" src="/img/ms-store-light.svg" width="205" height="56" alt="Download from the Microsoft Store">
+                            </a>
+                            <p class="dl-or">Free. The Store installs it and keeps it up to date. Or use the installer:</p>
+                        }
                         <a class="btn btn-primary" href="@item.File.Url">
                             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 20h16" /></svg>
                             @item.Button
@@ -44,7 +53,7 @@
                     </div>
 
                     <div class="dl-install">
-                        <h3>How to install</h3>
+                        <h3>@(item.Id == "windows" ? "With the installer" : "How to install")</h3>
                         @if (item.Id == "windows")
                         {
                             <ol class="steps">
@@ -74,7 +83,7 @@
                 </div>
 
                 <details class="dl-check">
-                    <summary>Check your download</summary>
+                    <summary>@(item.Id == "windows" ? "Check the installer" : "Check your download")</summary>
                     @if (item.File.Sha256 is null)
                     {
                         <p>The SHA-256 of every file is on the <a href="@Site.Repository/releases/latest" target="_blank" rel="noopener">release page</a>.</p>
@@ -98,7 +107,7 @@
         <div class="dl-needs">
             <h2>System requirements</h2>
             <table class="kv">
-                <tr><th>Windows</th><td>Windows 10 or 11, 64-bit, with the <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank" rel="noopener">.NET 10 Desktop Runtime</a> (the installer adds it if it is missing)</td></tr>
+                <tr><th>Windows</th><td>Windows 10 or 11, 64-bit, with the <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank" rel="noopener">.NET 10 Desktop Runtime</a> (the installer adds it if it is missing; the Microsoft Store version includes it)</td></tr>
                 <tr><th>Linux</th><td>Ubuntu or another 64-bit (x64) system with a graphical desktop (X11, or Wayland with XWayland) and the ICU library</td></tr>
                 <tr><th>Screen</th><td>1280 × 720 or larger</td></tr>
                 <tr><th>Server</th><td>Redis 4 or later, Valkey 7.2 or later, or any Redis-compatible server</td></tr>

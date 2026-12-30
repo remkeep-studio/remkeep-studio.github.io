@@ -25,7 +25,9 @@ Buttons and menu items for these actions are disabled, the server is marked in S
 
 ## Updates
 
-Remkeep Studio is released on [GitHub](https://github.com/remkeep-studio/remkeep-app/releases). When a newer release is published, the app offers to download it:
+If you installed Remkeep Studio from the Microsoft Store, the Store updates it, and the app has no update check of its own. The rest of this section is about the installer and the AppImage.
+
+They are released on [GitHub](https://github.com/remkeep-studio/remkeep-app/releases). When a newer release is published, the app offers to download it:
 
 1. Click **Download**. Only the changes since your version are downloaded when that is possible, otherwise the full package.
 2. The download is checked against the SHA-256 listed in the release before anything is installed. If it does not match, nothing is installed.
@@ -37,7 +39,7 @@ Turn the check at startup on or off under <kbd>Options</kbd> → <kbd>Environmen
 
 ## Privacy
 
-Remkeep Studio collects no usage data. It talks to the Redis servers you add (through your SSH hosts, if you set them up), to Microsoft or AWS when a connection signs in with Microsoft Entra ID or AWS IAM, and, if enabled, to GitHub to check for a new release. Nothing is sent to us. Your connections and settings never leave your machine unless you export them.
+Remkeep Studio collects no usage data. It talks to the Redis servers you add (through your SSH hosts, if you set them up), to Microsoft or AWS when a connection signs in with Microsoft Entra ID or AWS IAM, and, if enabled, to GitHub to check for a new release (not in the Microsoft Store version). Nothing is sent to us. Your connections and settings never leave your machine unless you export them.
 
 ## Support
 

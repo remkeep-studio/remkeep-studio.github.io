@@ -56,7 +56,7 @@ Under <kbd>Environment</kbd> → <kbd>Categories</kbd>, add categories and give 
 
 ## Product updates
 
-Under <kbd>Environment</kbd> → <kbd>Product Updates</kbd>, choose whether Remkeep Studio checks for a new version when it starts. See [Security & Updates](security.md#updates).
+Under <kbd>Environment</kbd> → <kbd>Product Updates</kbd>, choose whether Remkeep Studio checks for a new version when it starts. The Microsoft Store version does not have this page: the Store updates it. See [Security & Updates](security.md#updates).
 
 ## Defaults for new connections
 

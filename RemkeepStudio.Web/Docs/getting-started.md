@@ -2,12 +2,16 @@
 
 | Item | Requirement |
 |---|---|
-| Windows | Windows 10 or 11, 64-bit, with the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (the installer adds it if it is missing) |
+| Windows | Windows 10 or 11, 64-bit, with the [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download/dotnet/10.0) (the installer adds it if it is missing; the Microsoft Store version includes it) |
 | Linux | Ubuntu or another 64-bit (x64) system with a graphical desktop (X11, or Wayland with XWayland) and the ICU library. The .NET runtime is included. |
 | Screen | 1280 × 720 or larger |
 | Server | Redis 4 or later, Valkey 7.2 or later, or any Redis-compatible server, local, remote or in the cloud |
 
 ## Install on Windows
+
+**From the Microsoft Store:** open [Remkeep Studio in the Store](https://apps.microsoft.com/detail/9NKNBPQ9P7D7), install it, and start it from the Start menu. The Store also keeps it up to date.
+
+**With the installer:**
 
 1. Download `RemkeepStudio-Setup.exe` from the [latest release](https://github.com/remkeep-studio/remkeep-app/releases/latest).
 2. Run it, accept the license and click **Install**. It installs for the current user, so Windows does not ask for administrator rights.
@@ -30,6 +34,9 @@ If it does not start, install the ICU library, which minimal installs leave out 
 
 > [!NOTE]
 > Your connections and settings are kept on your machine: in `%AppData%\Remkeep Studio` on Windows, and in `~/.config/Remkeep Studio` on Linux.
+
+> [!WARNING]
+> The Microsoft Store version can keep these files in its own private folder, which Windows deletes when you uninstall it. To keep them, first save your connections with <kbd>File</kbd> → <kbd>Export Connections</kbd> and your settings with <kbd>Tools</kbd> → <kbd>Import and Export Settings...</kbd>. Passwords are not in the exported file, so you enter them again.
 
 ## Your first connection
 

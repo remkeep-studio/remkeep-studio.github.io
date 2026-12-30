@@ -5,6 +5,9 @@ public static class Site
 {
     public const string Repository = "https://github.com/remkeep-studio/remkeep-app";
 
+    /// <summary>The app in the Microsoft Store.</summary>
+    public const string Store = "https://apps.microsoft.com/detail/9NKNBPQ9P7D7";
+
     /// <summary>The public address, without a slash at the end: canonical links, social previews and the sitemap.</summary>
     public static string Url { get; set; }
 
