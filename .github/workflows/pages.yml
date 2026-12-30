@@ -5,9 +5,8 @@ name: Website
 on:
   push:
     branches: [main]
-  # Once a day, so a new app release shows its version and checksums without a change here
-  schedule:
-    - cron: "30 5 * * *"
+  # By hand after an app release (Actions > Website > Run workflow): the download page takes its
+  # version, sizes and checksums from the latest release
   workflow_dispatch:
 
 permissions:

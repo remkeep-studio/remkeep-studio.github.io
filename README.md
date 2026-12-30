@@ -34,7 +34,7 @@ The user guide is kept here: pages in `RemkeepStudio.Web/Docs`, pictures in `Rem
 dotnet run --project RemkeepStudio.Web -- --export _site --url https://example.github.io/folder
 ```
 
-writes every page as static files, with links that work under that address. A broken link, anchor or picture fails the export. `.github/workflows/pages.yml` does this on every push to `main` and once a day, and publishes the result on GitHub Pages; in the repository's settings, set **Pages → Source** to **GitHub Actions** once.
+writes every page as static files, with links that work under that address. A broken link, anchor or picture fails the export. `.github/workflows/pages.yml` does this on every push to `main` and publishes the result on GitHub Pages; in the repository's settings, set **Pages → Source** to **GitHub Actions** once. After a new app release, start it by hand (Actions > Website > Run workflow), so the download page shows the new version and checksums.
 
 ## License
 
